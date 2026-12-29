@@ -1,60 +1,51 @@
-window.onload = function() {
-	wp.blockLibrary.registerCoreBlocks();
-	const blocks = wp.blocks.getBlockTypes();
+window.addEventListener( 'load', function() {
+	const $ = window.jQuery;
 	const disabledBlocks = dgb_object.disabledBlocks;
-	const nonce = dgb_object.nonce;
 
-	jQuery( '.block-count' ).text( jQuery( blocks ).size() );
+	wp.blockLibrary.registerCoreBlocks();
 
-	blocks.sort( function( a, b ) {
-		const textA = a.name.toUpperCase();
-		const textB = b.name.toUpperCase();
-		return ( textA < textB ) ? -1 : ( textA > textB ) ? 1 : 0;
+	const loadedBlocks = wp.blocks.getBlockTypes();
+	const loadedNames = loadedBlocks.map( function( block ) {
+		return block.name;
 	} );
 
-	blocks.forEach( function( block ) {
-		const id = block.name ? block.name : '';
-		const name = block.title ? block.title : '';
-		const description = block.description ? block.description : '';
-		const category = block.category ? block.category : '';
+	// Add the blocks that aren't loaded on this page.
+	const blocks = loadedBlocks.concat( dgb_object.knownBlocks.filter( function( block ) {
+		return -1 === loadedNames.indexOf( block.name );
+	} ) ).sort( function( a, b ) {
+		return a.name.localeCompare( b.name );
+	} );
 
-		let html = '';
+	$( '.block-count' ).text( blocks.length );
 
-		let isDisabledBlock = false;
-
-		Object.keys( disabledBlocks ).forEach( function( key ) {
-			if ( disabledBlocks[ key ] === id ) {
-				isDisabledBlock = true;
-			}
+	const rows = blocks.map( function( block ) {
+		// The editor's default block, which can't be disabled.
+		const isRequired = 'core/paragraph' === block.name;
+		const isDisabled = ! isRequired && -1 !== disabledBlocks.indexOf( block.name );
+		const action = isDisabled ? 'enable' : 'disable';
+		const url = '?' + $.param( {
+			page: 'disable-blocks',
+			action: action,
+			block: block.name,
+			_wpnonce: dgb_object.nonce,
 		} );
 
-		if ( isDisabledBlock ) {
-			html += '<tr class="disabled">';
-		} else {
-			html += '<tr>';
-		}
-
-		html += '<th scope="row" class="check-column">';
-		html += '<input type="checkbox" name="bulk-change[]" value="' + id + '"></th>';
-		html += '<td class="name column-name has-row-actions column-primary" data-colname="Name">';
-		html += '<strong>' + name + '</strong>';
-
-		html += '<div class="row-actions">';
-
-		if ( isDisabledBlock ) {
-			html += '<span class="enable"><a href="?page=disable-blocks&amp;action=enable&amp;block=' + id + '&amp;_wpnonce=' + nonce + '">' + dgb_strings.enable + '</a></span>';
-		} else {
-			html += '<span class="disable"><a href="?page=disable-blocks&amp;action=disable&amp;block=' + id + '&amp;_wpnonce=' + nonce + '">' + dgb_strings.disable + '</a></span>';
-		}
-
-		html += '</div>';
-		html += '</td>';
-		html += '<td class="id column-id" data-colname="ID">' + id + '</td>';
-		html += '<td class="description column-description" data-colname="Description">' + description + '</td>';
-		html += '<td class="category column-category" data-colname="Category">' + category + '</td>';
-		html += '</tr>';
-
-		const table = jQuery( '.wp-list-table' );
-		table.append( html );
+		// Block details come from other plugins, so add them as text, not HTML.
+		return $( '<tr>' ).toggleClass( 'disabled', isDisabled ).append(
+			$( '<th scope="row" class="check-column">' ).append(
+				isRequired ? '' : $( '<input type="checkbox" name="bulk-change[]">' ).val( block.name ).attr( 'aria-label', block.title || block.name )
+			),
+			$( '<td class="name column-name has-row-actions column-primary">' ).attr( 'data-colname', dgb_strings.name ).append(
+				$( '<strong>' ).text( block.title || block.name ),
+				isRequired ? $( '<p class="description">' ).text( dgb_strings.required ) : $( '<div class="row-actions">' ).append(
+					$( '<span>' ).addClass( action ).append( $( '<a>' ).attr( 'href', url ).text( dgb_strings[ action ] ) )
+				)
+			),
+			$( '<td class="id column-id">' ).attr( 'data-colname', dgb_strings.id ).text( block.name ),
+			$( '<td class="description column-description">' ).attr( 'data-colname', dgb_strings.description ).text( block.description || '' ),
+			$( '<td class="category column-category">' ).attr( 'data-colname', dgb_strings.category ).text( block.category || '' )
+		);
 	} );
-};
+
+	$( '.wp-list-table tbody' ).append( rows );
+} );
