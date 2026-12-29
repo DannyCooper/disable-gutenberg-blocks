@@ -4,7 +4,7 @@ Tags: gutenberg, blocks, disable blocks, disable gutenberg blocks, manage blocks
 Requires at least: 6.1
 Tested up to: 7.2
 License: GPLv2 or later
-Stable tag: trunk
+Stable tag: 1.1.0
 
 Remove unwanted blocks from the Gutenberg Block Inserter.
 
