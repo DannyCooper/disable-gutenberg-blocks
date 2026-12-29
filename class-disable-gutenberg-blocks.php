@@ -5,7 +5,8 @@
  * Plugin Name: Disable Gutenberg Blocks - Block Manager
  * Plugin URI:  https://wordpress.org/plugins/disable-gutenberg-blocks/
  * Description: Remove unwanted blocks from the Gutenberg Block Inserter.
- * Version:     1.0.8
+ * Version:     1.1.0
+ * Requires at least: 6.1
  * Author:      Danny Cooper
  * Author URI:  https://editorblockswp.com
  * Text Domain: disable-gutenberg-blocks
@@ -23,6 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+define( 'DGB_VERSION', '1.1.0' );
 define( 'DGB_PLUGIN_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
 /**
@@ -36,6 +38,13 @@ class Disable_Gutenberg_Blocks {
 	 * @var Disable_Gutenberg_Blocks The one instance.
 	 */
 	private static $instance = null;
+
+	/**
+	 * Blocks the settings page can't find by itself.
+	 *
+	 * @var DGB_Known_Blocks
+	 */
+	public $known_blocks;
 
 	/**
 	 * The object is created from within the class itself
@@ -56,6 +65,9 @@ class Disable_Gutenberg_Blocks {
 	 */
 	private function __construct() {
 
+		require_once DGB_PLUGIN_DIR_PATH . 'class-dgb-known-blocks.php';
+		$this->known_blocks = new DGB_Known_Blocks();
+
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue' ) );
 		require_once DGB_PLUGIN_DIR_PATH . 'class-dgb-admin-page.php';
 		add_filter( 'plugin_action_links_' . plugin_basename( DGB_PLUGIN_DIR_PATH . 'class-disable-gutenberg-blocks.php' ), array( $this, 'links' ) );
@@ -63,27 +75,26 @@ class Disable_Gutenberg_Blocks {
 	}
 
 	/**
-	 * Enqueue the scripts.
+	 * Hide the disabled blocks from the inserter.
+	 *
+	 * Runs in every block editor: posts, site editor, widgets and customizer.
 	 */
 	public function enqueue() {
 
-		if ( function_exists( 'gutenberg_get_block_categories' ) ) {
-				$scripts = 'js/scripts-old.js';
-		} elseif ( function_exists( 'get_block_categories' ) ) {
-				$scripts = 'js/scripts.js';
-		}
+		$script  = 'window.dgbDisabledBlocks = ' . wp_json_encode( $this->get_disabled_blocks(), JSON_HEX_TAG | JSON_UNESCAPED_SLASHES ) . ";\n";
+		$script .= file_get_contents( DGB_PLUGIN_DIR_PATH . 'js/scripts.js' );
 
-		wp_enqueue_script( 'disable-gutenberg-blocks', plugins_url( $scripts, __FILE__ ), array( 'wp-edit-post' ), '1.0.0', false );
-		wp_localize_script( 'disable-gutenberg-blocks', 'dgb_blocks', $this->get_disabled_blocks() );
+		// Attached to wp-blocks so it runs before any block is registered.
+		wp_add_inline_script( 'wp-blocks', $script, 'after' );
 
 	}
 
 	/**
-	 * Get all blocks.
+	 * Get the names of all disabled blocks.
 	 */
 	public function get_disabled_blocks() {
 
-		return (array) get_option( 'dgb_disabled_blocks', array() );
+		return array_values( (array) get_option( 'dgb_disabled_blocks', array() ) );
 
 	}
 
@@ -107,11 +118,7 @@ class Disable_Gutenberg_Blocks {
  */
 function DGB() {
 
-	include_once ABSPATH . 'wp-admin/includes/plugin.php';
-
-	if ( is_plugin_active( 'gutenberg/gutenberg.php' ) || version_compare( get_bloginfo( 'version' ), '4.9.9', '>' ) ) {
-		Disable_Gutenberg_Blocks::instance();
-	}
+	Disable_Gutenberg_Blocks::instance();
 
 }
 
