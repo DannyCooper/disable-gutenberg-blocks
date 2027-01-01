@@ -1,11 +1,18 @@
-.settings_page_disable-blocks tr.disabled {
-	opacity: .5
+.settings_page_disable-blocks tr.disabled > * {
+	opacity: .6;
 }
 
-.settings_page_disable-blocks table {
-	position: relative;
+.settings_page_disable-blocks .dgb-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 16px 0 8px;
 }
 
-.poststuff {
-	padding-top: 0
+.settings_page_disable-blocks .dgb-remote {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
 }
