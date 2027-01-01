@@ -95,8 +95,9 @@ All your blocks and patterns become available again. Your choices are kept in ca
 
 == Screenshots ==
 
-1. The block inserter with everything but the Paragraph block disabled.
-2. Choose which blocks to disable from the settings page.
+1. A tidier block inserter, showing only the blocks you need.
+2. Search, filter and disable blocks from WordPress, your plugins and your theme.
+3. Disable patterns, and see which ones contain a block you've disabled.
 
 == Changelog ==
 
