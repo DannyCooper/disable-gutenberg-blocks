@@ -4,8 +4,8 @@
  *
  * Plugin Name: Disable Gutenberg Blocks - Block Manager
  * Plugin URI:  https://wordpress.org/plugins/disable-gutenberg-blocks/
- * Description: Remove unwanted blocks from the Gutenberg Block Inserter.
- * Version:     1.1.0
+ * Description: Remove unwanted blocks and patterns from the block editor.
+ * Version:     1.2.0
  * Requires at least: 6.1
  * Author:      Danny Cooper
  * Author URI:  https://editorblockswp.com
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DGB_VERSION', '1.1.0' );
+define( 'DGB_VERSION', '1.2.0' );
 define( 'DGB_PLUGIN_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
 /**
@@ -47,6 +47,13 @@ class Disable_Gutenberg_Blocks {
 	public $known_blocks;
 
 	/**
+	 * Hides and lists patterns.
+	 *
+	 * @var DGB_Patterns
+	 */
+	public $patterns;
+
+	/**
 	 * The object is created from within the class itself
 	 * only if the class has no instance.
 	 */
@@ -67,6 +74,9 @@ class Disable_Gutenberg_Blocks {
 
 		require_once DGB_PLUGIN_DIR_PATH . 'class-dgb-known-blocks.php';
 		$this->known_blocks = new DGB_Known_Blocks();
+
+		require_once DGB_PLUGIN_DIR_PATH . 'class-dgb-patterns.php';
+		$this->patterns = new DGB_Patterns();
 
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue' ) );
 		require_once DGB_PLUGIN_DIR_PATH . 'class-dgb-admin-page.php';

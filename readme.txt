@@ -1,49 +1,39 @@
 === Disable Gutenberg Blocks - Block Manager ===
 Contributors: DannyCooper, editorblocks
-Tags: gutenberg, blocks, disable blocks, disable gutenberg blocks, manage blocks
+Tags: gutenberg, blocks, patterns, disable blocks, block manager
 Requires at least: 6.1
 Tested up to: 7.2
 License: GPLv2 or later
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 
-Remove unwanted blocks from the Gutenberg Block Inserter.
+Remove unwanted blocks and patterns from the block editor, for everyone on your site.
 
 == Description ==
 
-The Gutenberg Block inserter can quickly become cluttered. There are currently over 200 free blocks available, in addition to the 34 core blocks. This plugin allows you to disable the blocks you or your clients don't need.
+The block inserter can quickly become cluttered, and every plugin you add can make it longer. This plugin lets you disable the blocks and patterns you or your clients don't need.
 
-## TODO
+Your choices apply to everyone on the site, in the post editor, site editor and widgets screen.
 
-* Add search function to the block list.
-* Add 'enabled/disabled' filter to block list.
-* Add 'Block Author' filter to block list.
+= Blocks =
 
-## Missing Blocks
+* Disabled blocks can't be added by inserting, pasting, duplicating or typing a shortcut.
+* Content that already uses a disabled block keeps working and can still be edited.
+* Works with WordPress's own blocks and blocks from plugins and themes.
 
-If you find a block you can't disable using this plugin, please create a [support thread](https://wordpress.org/support/plugin/disable-gutenberg-blocks).
+= Patterns =
 
-## Supports
+* Disable patterns from your theme, your plugins and WordPress.
+* Turn off patterns from the WordPress.org library with one setting.
+* See which patterns contain a block you have disabled.
+* Pages and theme templates that already use a disabled pattern are not affected.
 
-* Core Blocks
-* [Advanced Gutenberg Blocks](https://wordpress.org/plugins/advanced-gutenberg-blocks/)
-* [Atomic blocks](https://wordpress.org/plugins/atomic-blocks)
-* [Block Gallery](https://wordpress.org/plugins/block-gallery/)
-* [Bokez](https://wordpress.org/plugins/bokez-awesome-gutenberg-blocks/)
-* [Caxton](https://wordpress.org/plugins/caxton/)
-* [CoBlocks](https://wordpress.org/plugins/coblocks/)
-* [Editor Blocks](https://wordpress.org/plugins/editor-blocks/)
-* [Jetpack Blocks](https://wordpress.org/plugins/jetpack/)
-* [GhostKit](https://wordpress.org/plugins/ghostkit/)
-* [Kadence Blocks](https://wordpress.org/plugins/kadence-blocks/)
-* [Secure Blocks](https://wordpress.org/plugins/secure-blocks-for-gutenberg/)
-* [StagBlocks](https://wordpress.org/plugins/stag-blocks/)
-* [Stackable Ultimate Gutenberg Blocks](https://wordpress.org/plugins/stackable-ultimate-gutenberg-blocks/)
-* [Otter Blocks](https://wordpress.org/plugins/otter-blocks)
-* [Orbit Fox by ThemeIsle](https://wordpress.org/plugins/themeisle-companion/)
-* [WooCommerce Product Block](https://wordpress.org/plugins/woo-gutenberg-products-block/)
-* [WPForms Blocks](https://wordpress.org/plugins/wpforms-lite/)
-* [Recipe Card Blocks by WPZOOM](https://wordpress.org/plugins/recipe-card-blocks-by-wpzoom/)
-* [Yoast Blocks](https://wordpress.org/plugins/wordpress-seo)
+Both lists can be searched and filtered, and changed in bulk.
+
+= Is a block missing from the list? =
+
+Some plugins only load their blocks in certain editors. Open the editor where the block appears, wait a few seconds, then go back to the settings page.
+
+If it's still missing, please create a [support thread](https://wordpress.org/support/plugin/disable-gutenberg-blocks).
 
 == Installation ==
 Upload 'Disable Gutenberg Blocks', activate it, and you're done!
@@ -56,6 +46,13 @@ Navigate to wp-admin -> Settings -> Disable Blocks to use the plugin.
 2. Disable Gutenberg Blocks list.
 
 == Changelog ==
+
+= 1.2.0 =
+
+* New: disable block patterns, on their own tab.
+* New: turn off patterns from the WordPress.org library.
+* New: search the list, and filter it by status or by where the block or pattern comes from.
+* Show which blocks are disabled in words, not only by fading them.
 
 = 1.1.0 =
 

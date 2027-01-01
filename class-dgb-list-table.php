@@ -14,8 +14,8 @@ if ( ! class_exists( 'WP_List_Table' ) ) {
 /**
  * Extend the core list table class.
  *
- * Only the table frame is printed here. Many blocks are registered in JavaScript
- * alone, so js/admin.js adds the rows in the browser.
+ * Shared by the blocks and patterns tabs. Only the table frame is printed here. Many
+ * blocks are registered in JavaScript alone, so js/admin.js adds the rows in the browser.
  */
 class DGB_List_Table extends WP_List_Table {
 
