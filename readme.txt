@@ -43,6 +43,25 @@ Disable Gutenberg Blocks lets you choose which blocks and patterns are available
 * Filter by plugin, theme or status.
 * Enable or disable as many as you like at once.
 
+= Compatible plugins =
+
+Works with WordPress's own blocks and blocks from other plugins, including:
+
+* [WooCommerce](https://wordpress.org/plugins/woocommerce/)
+* [The Events Calendar](https://wordpress.org/plugins/the-events-calendar/)
+* [Jetpack](https://wordpress.org/plugins/jetpack/)
+* [Yoast SEO](https://wordpress.org/plugins/wordpress-seo/)
+* [WPForms](https://wordpress.org/plugins/wpforms-lite/)
+* [Kadence Blocks](https://wordpress.org/plugins/kadence-blocks/)
+* [CoBlocks](https://wordpress.org/plugins/coblocks/)
+* [Otter Blocks](https://wordpress.org/plugins/otter-blocks/)
+* [Stackable](https://wordpress.org/plugins/stackable-ultimate-gutenberg-blocks/)
+* [Ghost Kit](https://wordpress.org/plugins/ghostkit/)
+* [Orbit Fox](https://wordpress.org/plugins/themeisle-companion/)
+* [Recipe Card Blocks](https://wordpress.org/plugins/recipe-card-blocks-by-wpzoom/)
+
+Using something else? Any plugin that adds blocks in the standard WordPress way should work too.
+
 = Free, with no ads =
 
 No upsells, no ads and no account needed. There's one settings page, and nothing is added to the pages your visitors see.
