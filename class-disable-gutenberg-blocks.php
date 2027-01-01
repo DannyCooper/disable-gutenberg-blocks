@@ -2,7 +2,7 @@
 /**
  * Disable Gutenberg Blocks - Block Manager
  *
- * Plugin Name: Disable Gutenberg Blocks - Block Manager
+ * Plugin Name: Disable Gutenberg Blocks & Patterns - Block Manager
  * Plugin URI:  https://wordpress.org/plugins/disable-gutenberg-blocks/
  * Description: Remove unwanted blocks and patterns from the block editor.
  * Version:     1.2.0

@@ -1,4 +1,4 @@
-=== Disable Gutenberg Blocks - Block Manager ===
+=== Disable Gutenberg Blocks & Patterns - Block Manager ===
 Contributors: DannyCooper, editorblocks
 Tags: gutenberg, block editor, blocks, patterns, disable blocks
 Requires at least: 6.1
