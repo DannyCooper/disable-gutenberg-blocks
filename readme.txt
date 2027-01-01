@@ -49,6 +49,9 @@ Tested with WordPress's own blocks and these popular plugins:
 
 * [WooCommerce](https://wordpress.org/plugins/woocommerce/)
 * [The Events Calendar](https://wordpress.org/plugins/the-events-calendar/)
+* [Jetpack](https://wordpress.org/plugins/jetpack/)
+* [Yoast SEO](https://wordpress.org/plugins/wordpress-seo/)
+* [WPForms](https://wordpress.org/plugins/wpforms-lite/)
 * [Spectra Legacy](https://wordpress.org/plugins/ultimate-addons-for-gutenberg/)
 * [Spectra Blocks](https://wordpress.org/plugins/spectra-blocks/)
 * [Kadence Blocks](https://wordpress.org/plugins/kadence-blocks/)
