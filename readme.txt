@@ -1,49 +1,102 @@
 === Disable Gutenberg Blocks - Block Manager ===
 Contributors: DannyCooper, editorblocks
-Tags: gutenberg, blocks, patterns, disable blocks, block manager
+Tags: gutenberg, block editor, blocks, patterns, disable blocks
 Requires at least: 6.1
 Tested up to: 7.2
 License: GPLv2 or later
 Stable tag: 1.2.0
 
-Remove unwanted blocks and patterns from the block editor, for everyone on your site.
+Hide the blocks and patterns you don't need, and give everyone on your site a simpler block editor.
 
 == Description ==
 
-The block inserter can quickly become cluttered, and every plugin you add can make it longer. This plugin lets you disable the blocks and patterns you or your clients don't need.
+**Hundreds of blocks. You probably use a dozen.**
 
-Your choices apply to everyone on the site, in the post editor, site editor and widgets screen.
+Every plugin you install can add more blocks to the editor. WooCommerce alone adds more than 170. The ones you need get harder to find, and it's easy for clients and writers to pick the wrong one.
 
-= Blocks =
+Disable Gutenberg Blocks lets you choose which blocks and patterns are available. Turn off the rest in a few clicks, for everyone on your site.
 
-* Disabled blocks can't be added by inserting, pasting, duplicating or typing a shortcut.
-* Content that already uses a disabled block keeps working and can still be edited.
-* Works with WordPress's own blocks and blocks from plugins and themes.
+= Why use it? =
 
-= Patterns =
+* **Find blocks faster.** A shorter list means less scrolling and searching.
+* **Hand over simpler sites.** Clients only see the blocks you want them to use.
+* **Keep designs consistent.** Stop off-brand blocks and patterns being added to new content.
+* **Change your mind at any time.** Existing content isn't changed, and you can turn anything back on.
 
-* Disable patterns from your theme, your plugins and WordPress.
-* Turn off patterns from the WordPress.org library with one setting.
-* See which patterns contain a block you have disabled.
-* Pages and theme templates that already use a disabled pattern are not affected.
+= Disable blocks =
 
-Both lists can be searched and filtered, and changed in bulk.
+* Turn off WordPress's own blocks, and blocks from your plugins and theme.
+* Works in the post editor, site editor and widgets screen.
+* Disabled blocks can't be inserted, pasted, duplicated or added with a typing shortcut.
+* Content that already uses a disabled block still works, and can still be edited.
 
-= Is a block missing from the list? =
+= Disable patterns =
 
-Some plugins only load their blocks in certain editors. Open the editor where the block appears, wait a few seconds, then go back to the settings page.
+* Turn off patterns from WordPress, your plugins and your theme.
+* Turn off every pattern from the WordPress.org library with one setting.
+* See which patterns contain a block you've disabled.
+* Pages and theme templates that already use a disabled pattern stay the same.
 
-If it's still missing, please create a [support thread](https://wordpress.org/support/plugin/disable-gutenberg-blocks).
+= Quick to manage =
+
+* Search by name, or type a plugin's name to see everything it adds.
+* Filter by plugin, theme or status.
+* Enable or disable as many as you like at once.
+
+= Free, with no ads =
+
+No upsells, no ads and no account needed. There's one settings page, and nothing is added to the pages your visitors see.
 
 == Installation ==
-Upload 'Disable Gutenberg Blocks', activate it, and you're done!
 
-Navigate to wp-admin -> Settings -> Disable Blocks to use the plugin.
+1. In your WordPress dashboard, go to **Plugins > Add New Plugin** and search for "Disable Gutenberg Blocks".
+2. Select **Install Now**, then **Activate**.
+3. Go to **Settings > Disable Blocks** and turn off what you don't need.
+
+== Frequently Asked Questions ==
+
+= What happens to content that already uses a disabled block? =
+
+It stays as it is. Visitors see no difference, and you can still edit, move or delete the block. You just can't add new ones.
+
+= How is this different from hiding blocks in the editor's preferences? =
+
+The editor's own preferences only apply to your account. This plugin applies to everyone on the site, and covers patterns too.
+
+= Can I disable blocks for some users only? =
+
+Not at the moment. Your choices apply to everyone, including administrators.
+
+= Does it turn off Gutenberg or bring back the Classic Editor? =
+
+No. You keep the block editor, with fewer blocks and patterns in it.
+
+= Will it make my site faster? =
+
+It isn't a speed plugin. It changes what the editor offers, not what your pages load.
+
+= Why can't I disable the Paragraph block? =
+
+WordPress uses it whenever you start typing, so the editor can't work without it.
+
+= A block is missing from the list. What can I do? =
+
+Some plugins only load their blocks in certain editors. As an administrator, open the editor where the block appears, wait a few seconds, then go back to the settings page.
+
+If it's still missing, please create a [support thread](https://wordpress.org/support/plugin/disable-gutenberg-blocks/).
+
+= If I disable a block, are patterns that contain it disabled too? =
+
+Not always. The Patterns tab shows which patterns contain a disabled block and can filter the list to just those, so you can turn them off together.
+
+= What happens if I deactivate the plugin? =
+
+All your blocks and patterns become available again. Your choices are kept in case you reactivate it.
 
 == Screenshots ==
 
-1. Block Inserter with all Blocks disabled.
-2. Disable Gutenberg Blocks list.
+1. The block inserter with everything but the Paragraph block disabled.
+2. Choose which blocks to disable from the settings page.
 
 == Changelog ==
 
