@@ -107,6 +107,8 @@ All your blocks and patterns become available again. Your choices are kept in ca
 * New: turn off patterns from the WordPress.org library.
 * New: search the list, and filter it by status, or by plugin or theme.
 * Show which blocks are disabled in words, not only by fading them.
+* Show full block details on small screens.
+* Fix a JavaScript error on the settings page when The Events Calendar is active.
 
 = 1.1.0 =
 
