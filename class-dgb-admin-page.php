@@ -10,6 +10,9 @@
 // Get the list table class.
 require_once DGB_PLUGIN_DIR_PATH . 'class-dgb-list-table.php';
 
+// Get the class that names where blocks and patterns come from.
+require_once DGB_PLUGIN_DIR_PATH . 'class-dgb-sources.php';
+
 /**
  * Settings > Disable Blocks.
  */
@@ -73,10 +76,14 @@ class DGB_Admin_Page {
 		wp_enqueue_script( 'dgb-admin', plugins_url( 'js/admin.js', __FILE__ ), $dependencies, DGB_VERSION, true );
 		wp_set_script_translations( 'dgb-admin', 'disable-gutenberg-blocks' );
 
+		$items   = $is_patterns ? $plugin->patterns->get_all( $plugin->get_disabled_blocks() ) : $plugin->known_blocks->get_all();
+		$sources = new DGB_Sources();
+
 		$data = array(
 			'tab'      => $this->get_tab(),
 			'url'      => $this->get_tab_url( $this->get_tab() ),
-			'items'    => $is_patterns ? $plugin->patterns->get_all( $plugin->get_disabled_blocks() ) : $plugin->known_blocks->get_all(),
+			'items'    => $items,
+			'sources'  => (object) $sources->get_labels( wp_list_pluck( $items, 'name' ) ),
 			'disabled' => $is_patterns ? $plugin->patterns->get_disabled() : $plugin->get_disabled_blocks(),
 			'nonce'    => wp_create_nonce( 'dgb_nonce' ),
 		);
@@ -170,9 +177,9 @@ class DGB_Admin_Page {
 						<option value="affected"><?php esc_html_e( 'Contains disabled blocks', 'disable-gutenberg-blocks' ); ?></option>
 					<?php endif; ?>
 				</select>
-				<label for="dgb-source" class="screen-reader-text"><?php esc_html_e( 'Filter by source', 'disable-gutenberg-blocks' ); ?></label>
+				<label for="dgb-source" class="screen-reader-text"><?php esc_html_e( 'Filter by plugin or theme', 'disable-gutenberg-blocks' ); ?></label>
 				<select id="dgb-source">
-					<option value=""><?php esc_html_e( 'All sources', 'disable-gutenberg-blocks' ); ?></option>
+					<option value=""><?php esc_html_e( 'All plugins and themes', 'disable-gutenberg-blocks' ); ?></option>
 				</select>
 				<span id="dgb-count" role="status"></span>
 			</div>

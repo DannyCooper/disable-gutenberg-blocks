@@ -51,7 +51,7 @@ Navigate to wp-admin -> Settings -> Disable Blocks to use the plugin.
 
 * New: disable block patterns, on their own tab.
 * New: turn off patterns from the WordPress.org library.
-* New: search the list, and filter it by status or by where the block or pattern comes from.
+* New: search the list, and filter it by status, or by plugin or theme.
 * Show which blocks are disabled in words, not only by fading them.
 
 = 1.1.0 =

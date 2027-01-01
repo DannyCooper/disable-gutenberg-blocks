@@ -25,10 +25,38 @@ window.addEventListener( 'load', function() {
 	}
 
 	/**
-	 * Get where a block or pattern comes from, which is the first part of its name.
+	 * Make a code name easier to read, such as 'my-blocks' to 'My Blocks'.
+	 */
+	function humanize( name ) {
+		return name.replace( /[-_]+/g, ' ' ).replace( /(^|\s)\S/g, function( letter ) {
+			return letter.toUpperCase();
+		} );
+	}
+
+	/**
+	 * Get the plugin or theme that a block or pattern comes from.
 	 */
 	function getSource( name ) {
-		return -1 === name.indexOf( '/' ) ? '' : name.split( '/' )[ 0 ];
+		const prefix = name.split( '/' )[ 0 ];
+
+		// Blocks that only exist in JavaScript may be unknown to the server.
+		return data.sources[ prefix ] || humanize( prefix );
+	}
+
+	/**
+	 * Get the title of a category. Patterns already have theirs.
+	 */
+	function getCategory( category ) {
+		if ( isPatterns || ! category ) {
+			return category;
+		}
+
+		const match = window.wp.blocks.getCategories().find( function( item ) {
+			return category === item.slug;
+		} );
+
+		// Some plugins only add their category in certain editors.
+		return match ? match.title : humanize( category );
 	}
 
 	/**
@@ -79,6 +107,9 @@ window.addEventListener( 'load', function() {
 	}
 
 	const items = ( isPatterns ? data.items : getBlocks() ).map( function( item ) {
+		const source = getSource( item.name );
+		const category = getCategory( item.category );
+
 		// The editor's default block, which can't be disabled.
 		const isRequired = ! isPatterns && 'core/paragraph' === item.name;
 
@@ -86,12 +117,12 @@ window.addEventListener( 'load', function() {
 			name: item.name,
 			title: item.title,
 			description: item.description,
-			category: item.category,
+			category: category,
 			disabledBlocks: item.disabledBlocks,
 			isRequired: isRequired,
 			isDisabled: ! isRequired && -1 !== data.disabled.indexOf( item.name ),
-			source: getSource( item.name ),
-			text: [ item.title, item.name, item.description, item.category ].concat( item.keywords || [] ).join( ' ' ).toLowerCase(),
+			source: source,
+			text: [ item.title, item.name, item.description, category, source ].concat( item.keywords || [] ).join( ' ' ).toLowerCase(),
 		};
 	} ).sort( function( a, b ) {
 		return a.name.localeCompare( b.name );
@@ -117,8 +148,10 @@ window.addEventListener( 'load', function() {
 		return item.source;
 	} ).filter( function( source, index, all ) {
 		return source && index === all.indexOf( source );
-	} ).sort().forEach( function( source ) {
-		$source.append( $( '<option>' ).val( source ).text( 'core' === source ? 'WordPress' : source ) );
+	} ).sort( function( a, b ) {
+		return a.localeCompare( b );
+	} ).forEach( function( source ) {
+		$source.append( $( '<option>' ).val( source ).text( source ) );
 	} );
 
 	function applyFilters() {

@@ -125,6 +125,11 @@ class DGB_Patterns {
 			$categories[ $category['name'] ] = $category['label'];
 		}
 
+		$block_titles = array();
+		foreach ( Disable_Gutenberg_Blocks::instance()->known_blocks->get_all() as $block ) {
+			$block_titles[ $block['name'] ] = empty( $block['title'] ) ? $block['name'] : $block['title'];
+		}
+
 		$patterns = array();
 		foreach ( WP_Block_Patterns_Registry::get_instance()->get_all_registered() as $pattern ) {
 
@@ -143,12 +148,17 @@ class DGB_Patterns {
 				$blocks = resolve_pattern_blocks( $blocks );
 			}
 
+			$contains = array();
+			foreach ( array_intersect( $disabled_blocks, $this->get_block_names( $blocks ) ) as $name ) {
+				$contains[] = isset( $block_titles[ $name ] ) ? $block_titles[ $name ] : $name;
+			}
+
 			$patterns[] = array(
 				'name'           => $pattern['name'],
 				'title'          => $pattern['title'],
 				'description'    => isset( $pattern['description'] ) ? (string) $pattern['description'] : '',
 				'category'       => implode( ', ', $labels ),
-				'disabledBlocks' => array_values( array_intersect( $disabled_blocks, $this->get_block_names( $blocks ) ) ),
+				'disabledBlocks' => $contains,
 			);
 
 		}
