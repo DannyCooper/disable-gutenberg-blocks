@@ -45,20 +45,30 @@ Disable Gutenberg Blocks lets you choose which blocks and patterns are available
 
 = Compatible plugins =
 
-Works with WordPress's own blocks and blocks from other plugins, including:
+Tested with WordPress's own blocks and these popular plugins:
 
 * [WooCommerce](https://wordpress.org/plugins/woocommerce/)
 * [The Events Calendar](https://wordpress.org/plugins/the-events-calendar/)
-* [Jetpack](https://wordpress.org/plugins/jetpack/)
-* [Yoast SEO](https://wordpress.org/plugins/wordpress-seo/)
-* [WPForms](https://wordpress.org/plugins/wpforms-lite/)
+* [Spectra Legacy](https://wordpress.org/plugins/ultimate-addons-for-gutenberg/)
+* [Spectra Blocks](https://wordpress.org/plugins/spectra-blocks/)
 * [Kadence Blocks](https://wordpress.org/plugins/kadence-blocks/)
-* [CoBlocks](https://wordpress.org/plugins/coblocks/)
 * [Otter Blocks](https://wordpress.org/plugins/otter-blocks/)
+* [CoBlocks](https://wordpress.org/plugins/coblocks/)
+* [GenerateBlocks](https://wordpress.org/plugins/generateblocks/)
+* [Layout Grid Block](https://wordpress.org/plugins/layout-grid/)
+* [Crowdsignal Forms](https://wordpress.org/plugins/crowdsignal-forms/)
 * [Stackable](https://wordpress.org/plugins/stackable-ultimate-gutenberg-blocks/)
-* [Ghost Kit](https://wordpress.org/plugins/ghostkit/)
-* [Orbit Fox](https://wordpress.org/plugins/themeisle-companion/)
-* [Recipe Card Blocks](https://wordpress.org/plugins/recipe-card-blocks-by-wpzoom/)
+* [Essential Blocks](https://wordpress.org/plugins/essential-blocks/)
+* [VK Blocks](https://wordpress.org/plugins/vk-blocks/)
+* [Superb Addons](https://wordpress.org/plugins/superb-blocks/)
+* [JetFormBuilder](https://wordpress.org/plugins/jetformbuilder/)
+* [GutenKit](https://wordpress.org/plugins/gutenkit-blocks-addon/)
+* [Greenshift](https://wordpress.org/plugins/greenshift-animation-and-page-builder-blocks/)
+* [Qi Blocks](https://wordpress.org/plugins/qi-blocks/)
+* [The Icon Block](https://wordpress.org/plugins/icon-block/)
+* [Ultimate Blocks](https://wordpress.org/plugins/ultimate-blocks/)
+* [Getwid](https://wordpress.org/plugins/getwid/)
+* [Genesis Blocks](https://wordpress.org/plugins/genesis-blocks/)
 
 Using something else? Any plugin that adds blocks in the standard WordPress way should work too.
 
